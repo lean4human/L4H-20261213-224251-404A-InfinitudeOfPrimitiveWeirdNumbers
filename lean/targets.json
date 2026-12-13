@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498",
-      "source": {
-        "revision": "f3628823d5ac0f92fe13251435c39d84ad73ff65",
-        "path": "README.md",
-        "sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
-        "authors": [
-          "Stanley J. Benkoski",
-          "Paul Erdős"
-        ],
-        "locator": "Section 9, printed page 94, second question in the paragraph defining weird numbers.",
-        "prior_credit": "Benkoski and Erdős posed the equivalent primitive-abundant formulation in 1974 and proved positive density for all weird numbers. Melfi obtained a conditional infinitude result. The Formal Conjectures authors formalized the open statement."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many primitive weird numbers?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什问题 470：原始怪数是否有无穷多个",
           "value": "正面答案需证明有任意大的原始怪数，每个原始怪数的真因子都不是怪数。否证需证明原始怪数构成有限集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零被正性排除。一的正因子和未达门槛。正整数为完全数时，其全部真因子和等于原数，故等号边界被无伪完全表示的条件排除。空集之和为零，不能表示正整数。对无穷性的否证必须证明存在一个约束全体原始怪数的上界。",
+        "correspondence": {
+          "conclusion": "自然数上的无限集合等价于对每个自然数界都能找到严格大于它的原始怪数。否证等价于存在一个自然数界，界以上没有原始怪数。界内是有限初段，故这两个方向完全回答原文的是非问。",
+          "correspondence": "1974 年印刷页 621 至 622 提出无穷多个既是原始盈数又是怪数的数。按该文定义，非亏且非伪完全的数是怪数。如果怪数有非亏真因子，该因子若是伪完全数，则按原数与该因子的正整数比缩放其互异真因子和，得到原数的伪完全表示，矛盾。因此怪数的非亏真因子恰是其怪数真因子。无怪数真因子等价于每个真因子都亏，故等价于该文的原始盈数要求。2018 年预印本第二版命题 4.1 同样给出该等价。",
+          "definitions": "1974 年原文印刷页 617 和 1980 年原文印刷页 94 均排除由互异真因子求和等于原数的情形。正因子和包括原数，真因子须小于原数，原始怪数还须没有怪数真因子。原书明确写了真因子，据此解读题库索引释义中的因子子集。",
+          "hypotheses": "正性、正因子和至少为原数的两倍、无互异真因子子集和等于原数，三项都在局部谓词内。原始性再量化每个真因子。命题无自由参数、额外前提、奇偶条件或素数间距假设。",
+          "reviewer": "site-review-_M72g8YyupShooEFzJF2NULGxt8M9onSCWs0dF-atGs",
+          "scope": "本题对应 1980 年原文和题库 470 的第二问。相邻的奇怪数存在性另有量词和奇性限制。1974 年定理 5 给出全体怪数的正密度，2015 年 Melfi 给出有条件的无穷性，2018 年第二版第 4 节给出构造实例和有限范围结果。冻结命题要求无条件的无穷性。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著第 9 节印刷页 94（PDF 第 90 页）在怪数定义后依次提出奇怪数存在性和原始怪数无穷性。第二问的原句为 “Are there infinitely many primitive weird numbers, i.e., so that no proper divisor of n is weird?” 冻结英文在题面陈述无穷性，并在定义中给出真因子条件。中文逐项表达同一内容。"
+        },
+        "dependencies": "冻结 Lean 仅导入 Mathlib，怪数谓词已经内联。Formal Conjectures 的固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 在 470.lean 第 33 行定义 PrimitiveWeird，第 51 行声明相符的 Erdos470.erdos_470.parts.ii。共用 source-lean.json 指向同一文件内相邻的奇怪数存在性。本次审核采用第 51 行的声明，供形式化范围对照。",
+        "domains": "正整数以带正性条件的自然数表示。正因子和、倍数比较、有限子集和都在自然数上计算。每个真因子是正整数，互异性由有限集合保证，无穷性量化的是所有满足定义的自然数。",
+        "evidence": {
+          "audit_sha256": "750296bc48c591b5eaa21b25c41ed7342a12f012ee377f0936560a6a67b560bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70bdce67984799fbc77e11e58ae967059b7c70c16d3958bab6659f5279e53da0"
+        },
+        "nonvacuity": "七十的正因子和为一百四十四，真因子和为七十四。若有真因子子集的和为七十，其补集的和必为四，然而一和二是小于等于四的仅有两个真因子。七十的七个真因子均亏，由此可核对它是原始怪数。",
+        "preparer": "site-publication-f3628823d5ac0f92fe13251435c39d84ad73ff65",
+        "reviewer": "site-review-_M72g8YyupShooEFzJF2NULGxt8M9onSCWs0dF-atGs",
+        "source_sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
+        "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498"
+      },
+      "source": {
+        "authors": [
+          "Stanley J. Benkoski",
+          "Paul Erdős"
+        ],
+        "locator": "Section 9, printed page 94, second question in the paragraph defining weird numbers.",
+        "path": "README.md",
+        "prior_credit": "Benkoski and Erdős posed the equivalent primitive-abundant formulation in 1974 and proved positive density for all weird numbers. Melfi obtained a conditional infinitude result. The Formal Conjectures authors formalized the open statement.",
+        "revision": "f3628823d5ac0f92fe13251435c39d84ad73ff65",
+        "sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5"
+      },
+      "state": "ready",
+      "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498"
     }
   }
 }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零立即被正性排除。正整数一的正因子和为一，达不到两倍门槛。",
+      "clause": "positive-domain",
+      "conclusion": "只有正整数才可能被计作怪数和原始怪数，正性本身仍需与另外两项怪数条件合取。",
+      "definitions": "自然数类型配合严格大于零，表示数学定义中的正整数域。相同谓词也用于真因子。",
+      "dependencies": "此处使用自然数类型和它的严格序，绑定变量由局部函数引入。1974 年正文第一页明确取正整数。",
+      "hypotheses": "正性是每个怪数必须满足的合取条件，整个无穷性命题无需从外部引入正性假设。",
+      "nonvacuity": "正整数域包含任意大的自然数，也包含可独立核算的原始怪数七十，域的限制不会预先排空集合。",
+      "quantifiers": "局部谓词逐个判断自然数，外层集合遍及全部自然数，正性筛选恰好留下原文的全部正整数作为候选。",
+      "scope_and_credit": "正整数域继承 Benkoski 与 Erdős 的定义，并用于重述 Erdős 与 Graham 专著中的原始怪数问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数本身参与求和。对一只有一项。对素数恰有一和素数本身两项。",
+      "clause": "divisor-sum",
+      "conclusion": "求得的自然数就是原文的正因子和，后续用它与原数的两倍比较。",
+      "definitions": "自然数的 divisors 有限集合提供全部正因子，恒等函数让每个求和项就是该因子本身。",
+      "dependencies": "这一项依赖 Mathlib 的自然数正因子有限集合与有限和。在正整数域逐项对应原文的求和。",
+      "hypotheses": "求和在怪数谓词内使用，前项明确要求整数为正，因此原文的正因子求和有同一范围。",
+      "nonvacuity": "七十的八个正因子之和为一百四十四，可用这个数独立核对求和确实包含原数。",
+      "quantifiers": "固定一个正整数，求和遍历它的全部正因子，每个因子在有限集合中恰出现一次。",
+      "scope_and_credit": "求和约定与 1974 年论文第 617 页及 1980 年专著第 94 页一致，站内形式化沿用该约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一没有真因子，大于一的素数只有真因子一。排除原数本身可避免单项和总是等于原数。",
+      "clause": "proper-divisors",
+      "conclusion": "有限求和的可用因子与逐个检查怪数性的因子都满足同一真因子条件。",
+      "definitions": "对正整数，真因子是能整除它的正整数且严格小于它。原数自身不属于该集合。",
+      "dependencies": "使用 Mathlib 的 Nat.properDivisors。专著第 94 页明确使用 distinct proper divisors 界定可求和的元素。",
+      "hypotheses": "此处在已要求为正的怪数候选上取真因子。因子自身为正，因而递用同一怪数定义时域一致。",
+      "nonvacuity": "例如七十有七个真因子，原始性确实比对实际因子，同时题面的无子集和条件也涵盖这些因子。",
+      "quantifiers": "真因子集合同时规定伪完全表示的可用元素，以及原始性检查所遍历的全部因子。",
+      "scope_and_credit": "专著与 1974 年论文均明确使用真因子。题库索引的伪完全释义按该原文定义落实。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号对应完全数，此时所有真因子的和恰等于原数，所以在下一项必被排除。用严格大于定义的怪数集合因而相同。",
+      "clause": "nondeficient",
+      "conclusion": "该项保证所有怪数候选均为非亏数，使正因子和偏小的候选自动排除。",
+      "definitions": "两倍原数小于等于全部正因子的和，等价于正因子和大于等于两倍原数，包含等号。",
+      "dependencies": "将专著对正整数写的正因子和除以原数至少为二乘回正的原数，得到相同的比较。1974 年采用同一非亏门槛。",
+      "hypotheses": "该不等式和正性、无真因子子集和三项同时成立时，局部谓词才成立。",
+      "nonvacuity": "七十的正因子和为一百四十四，严格大于一百四十，所以确实通过这项门槛。",
+      "quantifiers": "对每个正整数候选分别检查一个自然数比较，再与无伪完全表示的条件合取。",
+      "scope_and_credit": "这项比较记录已发表的怪数定义。2018 年预印本采用严格盈数口径，完全数边界因真因子和条件得到同一集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集的和为零，对正整数不会构成表示。完全数可取整个真因子集合为表示，必被排除。",
+      "clause": "no-pseudoperfect-representation",
+      "conclusion": "该项恰好排除伪完全表示。和正性、非亏条件合取，得到原书完整的怪数定义。",
+      "definitions": "Finset 表达无重复的元素，子集条件逐个限制元素是真因子，恒等函数使有限和使用因子的原值。",
+      "dependencies": "Mathlib 的有限集合和真因子集合正好表示原文的互异真因子和，包含关系保证求和没有外来元素。",
+      "hypotheses": "一个伪完全表示须同时满足全部元素属于真因子集合、元素和等于原数。怪数要求这样的表示不存在。",
+      "nonvacuity": "七十的全部真因子和是七十四，若某子集和为七十，则补集和为四。小于等于四的真因子只有一与二，故不存在该补集。",
+      "quantifiers": "否定一个存在量词，因此任何由该数真因子组成的有限集合，其和都不能等于原数。",
+      "scope_and_credit": "Benkoski 与 Erdős 在 1974 年印刷页 617 明确给出伪完全定义，1980 年专著的怪数定义复用同一排除条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原数被排除在真因子集合之外。一的因子条件即使自动成立，仍因它不是怪数而被排除。",
+      "clause": "primitive",
+      "conclusion": "谓词选出在整除关系下极小的怪数。对怪数，任一非亏真因子必为怪数，因为伪完全表示可以缩放，所以这也等价于 1974 年的原始盈数且怪数。",
+      "definitions": "因子和原数使用同一个局部怪数谓词。这样同时刻画自身为怪数且无法被更小怪数整除。",
+      "dependencies": "只复用同一个怪数谓词与真因子有限集合。1974 年表述的等价性另由互异真因子和的整数倍缩放给出。",
+      "hypotheses": "仅在候选已经满足怪数定义时才可能是原始怪数。真因子无需额外的奇偶性或素性。",
+      "nonvacuity": "七十是怪数。它的真因子一、二、五、七、十、十四、三十五的正因子和依次是一、三、六、八、十八、二十四、四十八，均严格小于对应的两倍。",
+      "quantifiers": "先要求候选自身是怪数，再对每一个真因子施加否定的怪数谓词。全称量词遍历所有真因子。",
+      "scope_and_credit": "1980 年专著第 94 页写明无怪数真因子。Benkoski 与 Erdős 1974 年提出等价表述，2018 年预印本第二版命题 4.1 记载该等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定数值处的例子或有限范围内的排查只说明相应范围。否证所需的上界必须排除全部更大的候选。",
+      "clause": "infinitude",
+      "conclusion": "证明给出每个自然数界以上都有原始怪数的结论。否证给出全体原始怪数的有限性。两方向直接回答同一原问。",
+      "definitions": "被取无限性的集合恰为满足两项原始怪数条件的自然数集合。无限性与该集合有限互为否定。",
+      "dependencies": "目标依赖 Mathlib 的 Set.Infinite 和已内联的谓词。正式形式化对照为固定上游文件第 51 行的 Erdos470.erdos_470.parts.ii。",
+      "hypotheses": "目标前没有待提供的外部假设。所有自然数被统一的原始怪数谓词筛选，奇怪数子问没有纳入量化。",
+      "nonvacuity": "原始怪数七十见证集合非空。集合的无条件无穷性仍是本题要解决的陈述，定理五只处理全体怪数的密度。",
+      "quantifiers": "无限性在自然数上等价于对所有自然数上界存在一个严格更大的原始怪数。否证等价于存在一个统一上界。",
+      "scope_and_credit": "题目沿用 1974 年的等价提问及 1980 年的直接问句。Melfi 的后续结论需要素数间距假设，题库收录的奇怪数界则属于另一问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70bdce67984799fbc77e11e58ae967059b7c70c16d3958bab6659f5279e53da0",
+  "repository": "lean4human/L4H-20261213-224251-404A-InfinitudeOfPrimitiveWeirdNumbers",
+  "reviewer_operation": "site-review-_M72g8YyupShooEFzJF2NULGxt8M9onSCWs0dF-atGs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问定位于 Paul Erdős 与 Ronald L. Graham 的 1980 年专著第 9 节 Miscellaneous Problems，印刷页 94，PDF 第 90 页，怪数定义段落第二问。原文要求无穷多个怪数都没有怪数真因子，并在同段明确怪数的正因子和门槛及互异真因子和。冻结双语题面、定义和 Lean 量化全体正整数并保留这三项。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90\n\nStanley J. Benkoski 与 Paul Erdős 的 1974 年论文印刷页 617 定义原始盈数为所有真因子都亏的非亏数。第 621 页末至第 622 页首提出 “It seems likely that there are infinitely many primitive abundant numbers which are weird but this we cannot prove.” 若伪完全数是怪数的真因子，把它的互异真因子表示按两数的整数倍关系缩放会得到怪数的互异真因子表示，矛盾。怪数的非亏真因子由此必为怪数，而怪数真因子必为非亏数。两种原始性要求等价。第 622 页定理 5 证明的是全体怪数的正密度。1980 是直接问句所在引文的 sourceYear，1974 年等价提问的署名及出处见第二条引文和归功栏。https://renyi.hu/~p_erdos/1974-24.pdf#page=5\n\n冻结目标是无额外假设的闭合 Prop。其证明等价于每个自然数界以上仍有原始怪数。其否证等价于原始怪数集合有限，也等价于存在一个界能排除所有更大的候选。奇怪数是否存在是相邻独立子问，有奇性的存在量词。上游固定声明的第二问用 Set.Infinite 刻画同一集合，相关第一问、具体数值、密度及有限搜索不充当此目标的证明或否证。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/470.lean#L51\n\n管理书目中 Melfi 的 2015 年 Journal of Number Theory 第 147 卷 508 至 514 页与 DOI 相符。题库索引和固定声明所记结果以充分大的相邻素数间距小于较小素数平方根的十分之一为条件。2018 年二月二十七日预印本第二版的猜想 1.1 保留无条件无穷性为待解问题，第 4 节提供实例并给出等价定义。其期刊版 2019 年卷页与书目相符。后续引文的背景和截至日期角色符合这些范围。https://www.erdosproblems.com/470 https://doi.org/10.1016/j.jnt.2014.07.024 https://arxiv.org/html/1802.07178v2#S1.Thmthm1\n\n题名与题面选中 Erdős Problems 470 的第二问。两语言的数论学科标签对应整除和正因子和，研究论文来源对应 1974 年论文，题集标签对应题库编号，开放问题分类对应 1980 年刊载时的原问。KaTeX 0.19.1 对冻结稿、管理双语字段和管理英语预览中的公式均以严格模式成功渲染。双语题面为纯文本，英文假设七处、中文假设九处行内数学，渲染保留因子和的整除下标与大于等于关系。",
+  "source_digest": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
+  "target_id": "proposition"
+}

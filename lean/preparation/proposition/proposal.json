@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$",
+      "id": "positive-domain",
+      "lean_fragment": "fun n =>\n    0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\sigma(n)=\\sum_{d\\mid n}d$ be the sum of its positive divisors, including $n$.",
+      "id": "divisor-sum",
+      "lean_fragment": "Finset.sum n.divisors id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper divisor is a positive divisor smaller than $n$.",
+      "id": "proper-divisors",
+      "lean_fragment": "n.properDivisors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $n$ a weird number if $\\sigma(n)\\ge 2n$",
+      "id": "nondeficient",
+      "lean_fragment": "2 * n ≤ Finset.sum n.divisors id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no subset of its proper divisors has sum $n$.",
+      "id": "no-pseudoperfect-representation",
+      "lean_fragment": "¬ (∃ ds : Finset ℕ, ds ⊆ n.properDivisors ∧ Finset.sum ds id = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weird number is primitive if none of its proper divisors is weird.",
+      "id": "primitive",
+      "lean_fragment": "weird n ∧ ∀ d ∈ n.properDivisors, ¬ weird d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many primitive weird numbers?",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {n : ℕ | weird n ∧ ∀ d ∈ n.properDivisors, ¬ weird d}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3628823d5ac0f92fe13251435c39d84ad73ff65",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines weirdness by a divisor sum and the absence of a sum of distinct proper divisors equal to the number itself. It asks whether infinitely many such numbers have no weird proper divisor. A proof settles the question affirmatively and a disproof establishes finiteness.",
+      "credit": "Stanley J. Benkoski and Paul Erdős posed the equivalent question in 1974 and established positive density for all weird numbers. Paul Erdős and Ronald L. Graham stated the question in their 1980 book. Giuseppe Melfi proved infinitude under a hypothesis on prime gaps. The Formal Conjectures authors provided a Lean statement of the question.",
+      "motivation": "Weird numbers occur with positive density. Asking for arbitrarily large primitive weird numbers singles out those that have no smaller weird divisor.",
+      "statement": "Are there infinitely many primitive weird numbers?",
+      "title": "Erdős Problem 470 — Infinitude of primitive weird numbers"
+    },
+    "zh": {
+      "contribution": "冻结目标用正因子和与互异真因子能否加出原数来定义怪数，再检查每个真因子是否为怪数。证明断定原始怪数有无穷多个，否证断定原始怪数只有有限多个。",
+      "credit": "斯坦利·本科斯基与保罗·埃尔德什于一九七四年提出等价问题，并证明全体怪数有正密度。保罗·埃尔德什与罗纳德·格雷厄姆在一九八零年的专著中直接写出此问。朱塞佩·梅尔菲在素数间距假设下证明无穷性。Formal Conjectures 作者提供了这一问题的 Lean 陈述。",
+      "motivation": "全体怪数有正密度。原始怪数要求没有更小的怪数因子，原题询问这样的数能否任意大。",
+      "statement": "原始怪数是否有无穷多个？",
+      "title": "埃尔德什问题 470：原始怪数是否有无穷多个"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-224251-404A-InfinitudeOfPrimitiveWeirdNumbers",
+  "review_scope": {
+    "boundary_cases": "零被正性排除。一的正因子和未达门槛。正整数为完全数时，其全部真因子和等于原数，故等号边界被无伪完全表示的条件排除。空集之和为零，不能表示正整数。对无穷性的否证必须证明存在一个约束全体原始怪数的上界。",
+    "correspondence": {
+      "conclusion": "自然数上的无限集合等价于对每个自然数界都能找到严格大于它的原始怪数。否证等价于存在一个自然数界，界以上没有原始怪数。界内是有限初段，故这两个方向完全回答原文的是非问。",
+      "correspondence": "1974 年印刷页 621 至 622 提出无穷多个既是原始盈数又是怪数的数。按该文定义，非亏且非伪完全的数是怪数。如果怪数有非亏真因子，该因子若是伪完全数，则按原数与该因子的正整数比缩放其互异真因子和，得到原数的伪完全表示，矛盾。因此怪数的非亏真因子恰是其怪数真因子。无怪数真因子等价于每个真因子都亏，故等价于该文的原始盈数要求。2018 年预印本第二版命题 4.1 同样给出该等价。",
+      "definitions": "1974 年原文印刷页 617 和 1980 年原文印刷页 94 均排除由互异真因子求和等于原数的情形。正因子和包括原数，真因子须小于原数，原始怪数还须没有怪数真因子。原书明确写了真因子，据此解读题库索引释义中的因子子集。",
+      "hypotheses": "正性、正因子和至少为原数的两倍、无互异真因子子集和等于原数，三项都在局部谓词内。原始性再量化每个真因子。命题无自由参数、额外前提、奇偶条件或素数间距假设。",
+      "reviewer": "site-review-_M72g8YyupShooEFzJF2NULGxt8M9onSCWs0dF-atGs",
+      "scope": "本题对应 1980 年原文和题库 470 的第二问。相邻的奇怪数存在性另有量词和奇性限制。1974 年定理 5 给出全体怪数的正密度，2015 年 Melfi 给出有条件的无穷性，2018 年第二版第 4 节给出构造实例和有限范围结果。冻结命题要求无条件的无穷性。",
+      "source_statement": "Erdős 与 Graham 的 1980 年专著第 9 节印刷页 94（PDF 第 90 页）在怪数定义后依次提出奇怪数存在性和原始怪数无穷性。第二问的原句为 “Are there infinitely many primitive weird numbers, i.e., so that no proper divisor of n is weird?” 冻结英文在题面陈述无穷性，并在定义中给出真因子条件。中文逐项表达同一内容。"
+    },
+    "dependencies": "冻结 Lean 仅导入 Mathlib，怪数谓词已经内联。Formal Conjectures 的固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 在 470.lean 第 33 行定义 PrimitiveWeird，第 51 行声明相符的 Erdos470.erdos_470.parts.ii。共用 source-lean.json 指向同一文件内相邻的奇怪数存在性。本次审核采用第 51 行的声明，供形式化范围对照。",
+    "domains": "正整数以带正性条件的自然数表示。正因子和、倍数比较、有限子集和都在自然数上计算。每个真因子是正整数，互异性由有限集合保证，无穷性量化的是所有满足定义的自然数。",
+    "nonvacuity": "七十的正因子和为一百四十四，真因子和为七十四。若有真因子子集的和为七十，其补集的和必为四，然而一和二是小于等于四的仅有两个真因子。七十的七个真因子均亏，由此可核对它是原始怪数。",
+    "preparer": "site-publication-f3628823d5ac0f92fe13251435c39d84ad73ff65",
+    "reviewer": "site-review-_M72g8YyupShooEFzJF2NULGxt8M9onSCWs0dF-atGs",
+    "source_sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
+    "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stanley J. Benkoski",
+      "Paul Erdős"
+    ],
+    "locator": "Section 9, printed page 94, second question in the paragraph defining weird numbers.",
+    "path": "README.md",
+    "prior_credit": "Benkoski and Erdős posed the equivalent primitive-abundant formulation in 1974 and proved positive density for all weird numbers. Melfi obtained a conditional infinitude result. The Formal Conjectures authors formalized the open statement.",
+    "revision": "f3628823d5ac0f92fe13251435c39d84ad73ff65",
+    "sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5"
+  },
+  "source_digest": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
+  "sources": {
+    "README.md": {
+      "sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(let weird : ℕ → Prop := fun n =>\n    0 < n ∧ 2 * n ≤ Finset.sum n.divisors id ∧\n      ¬ (∃ ds : Finset ℕ, ds ⊆ n.properDivisors ∧ Finset.sum ds id = n);\n  Set.Infinite {n : ℕ | weird n ∧ ∀ d ∈ n.properDivisors, ¬ weird d})\n)\n",
+    "state": "preparing",
+    "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498"
+  },
+  "target_id": "proposition"
+}
