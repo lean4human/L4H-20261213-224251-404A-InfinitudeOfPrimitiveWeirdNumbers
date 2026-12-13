@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498",
       "source": {
-        "revision": "486f0d72f14fdb2abd9947d1b5917e399fbf74a1",
+        "revision": "f3628823d5ac0f92fe13251435c39d84ad73ff65",
         "path": "README.md",
-        "sha256": "1af3f87661995d3cf7742e961c039f04b4edb47c7a252b9380237a1c91a98d7a",
+        "sha256": "2fce406671db26b99acfd385954c095d46968ab7e700d4418def88c1a2d119e5",
         "authors": [
           "Stanley J. Benkoski",
           "Paul Erdős"
