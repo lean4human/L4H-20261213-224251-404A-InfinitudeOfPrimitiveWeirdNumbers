@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-224251-404A-InfinitudeOfPrimitiveWeirdNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4223c137d5f655af41e67ea90a9f8ca1ebe911e781eac5ddaf47eedd2ddac498",
+      "source": {
+        "revision": "486f0d72f14fdb2abd9947d1b5917e399fbf74a1",
+        "path": "README.md",
+        "sha256": "1af3f87661995d3cf7742e961c039f04b4edb47c7a252b9380237a1c91a98d7a",
+        "authors": [
+          "Stanley J. Benkoski",
+          "Paul Erdős"
+        ],
+        "locator": "Section 9, printed page 94, second question in the paragraph defining weird numbers.",
+        "prior_credit": "Benkoski and Erdős posed the equivalent primitive-abundant formulation in 1974 and proved positive density for all weird numbers. Melfi obtained a conditional infinitude result. The Formal Conjectures authors formalized the open statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many primitive weird numbers?",
+          "title": "Erdős Problem 470 — Infinitude of primitive weird numbers",
+          "value": "The formal target requires an unbounded supply of weird numbers with no weird proper divisor. A disproof would establish that this set is finite."
+        },
+        "zh": {
+          "statement": "原始怪数是否有无穷多个？",
+          "title": "埃尔德什问题 470：原始怪数是否有无穷多个",
+          "value": "正面答案需证明有任意大的原始怪数，每个原始怪数的真因子都不是怪数。否证需证明原始怪数构成有限集。"
+        }
+      }
+    }
+  }
 }
